@@ -17,6 +17,9 @@ token
 *.key
 keepalive.pid
 keepalive.log
+bulk-accounts/input.txt
+bulk-accounts/ids.txt
+bulk-accounts/__pycache__
 
 # IDE
 .idea/
