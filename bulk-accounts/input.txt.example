@@ -1,0 +1,5 @@
+# One hostname per line, OR Safe + address + username (tab or |).
+# Blank lines and # comments ignored.
+myserver
+PRD-APP-PRIV	app01.example.com	root
+PRD-APP-NPRIV|proxy01.example.com|viewer

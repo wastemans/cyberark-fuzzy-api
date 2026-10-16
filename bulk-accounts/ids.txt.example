@@ -1,0 +1,4 @@
+# One CyberArk account ID per line (written by bulk_accounts.py).
+# Fake examples only - never commit real IDs.
+12_34
+56_78
