@@ -121,7 +121,8 @@ def load_config(
         config_file = _find_config_file()
     
     if config_file and config_file.exists():
-        parser = configparser.ConfigParser()
+        # interpolation=None: CyberArk usernames often start with literal '$'
+        parser = configparser.ConfigParser(interpolation=None)
         parser.read(config_file)
         
         # [cyberark] section
@@ -160,8 +161,7 @@ def load_config(
             if parser.has_option("ui", "rich_output"):
                 config.rich_output = _parse_bool(parser.get("ui", "rich_output"))
             if parser.has_option("ui", "default_search"):
-                config.default_search = parser.get("ui", "default_search").strip()
-    
+                config.default_search = parser.get("ui", "default_search").strip()    
     # CLI overrides take precedence
     if endpoint:
         config.endpoint = endpoint
