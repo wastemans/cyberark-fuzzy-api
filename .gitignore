@@ -9,7 +9,7 @@ venv/
 env/
 .env
 
-# Sensitive files
+# Sensitive / local runtime
 config.ini
 token
 *.openssh
@@ -17,9 +17,12 @@ token
 *.key
 keepalive.pid
 keepalive.log
+
+# bulk-accounts: real inventory, IDs, manifests (keep *.example)
 bulk-accounts/input.txt
 bulk-accounts/ids.txt
-bulk-accounts/__pycache__
+bulk-accounts/*.csv
+bulk-accounts/__pycache__/
 
 # IDE
 .idea/
