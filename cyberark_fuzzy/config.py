@@ -18,6 +18,7 @@ class Config:
     
     # SSH settings
     ssh_key_path: str = ""
+    ssh_bin: str = ""  # blank = auto-detect (PATH / common Windows locations)
     key_max_age_hours: int = 9
     
     # Keepalive settings (CyberArk session timeout is 20 mins)
@@ -144,6 +145,8 @@ def load_config(
                     if not key_path.is_absolute():
                         key_path = config.config_dir / val
                     config.ssh_key_path = str(key_path)
+            if parser.has_option("ssh", "ssh_bin"):
+                config.ssh_bin = parser.get("ssh", "ssh_bin").strip()
             if parser.has_option("ssh", "key_max_age_hours"):
                 config.key_max_age_hours = parser.getint("ssh", "key_max_age_hours")
         
